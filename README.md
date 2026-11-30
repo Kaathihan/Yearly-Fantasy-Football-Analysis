@@ -1,5 +1,7 @@
 # Yearly Fantasy Football Analysis
 
+[![notebook](https://github.com/Kaathihan/Yearly-Fantasy-Football-Analysis/actions/workflows/notebook.yml/badge.svg)](https://github.com/Kaathihan/Yearly-Fantasy-Football-Analysis/actions/workflows/notebook.yml)
+
 ## Description
 This project involves an in-depth analysis of Fantasy Football data from 2015 to 2019. The analysis focuses on understanding key factors that influence player performance in Fantasy Football, such as volume, volatility, and workload. The project utilizes data science techniques to provide insights that can help users improve their Fantasy Football strategies.
 
@@ -32,7 +34,7 @@ The dataset used in this project was created by FantasyPros, a reputable company
 ### Prerequisites
 - Python (version 3.x)
 - Jupyter Notebook
-- Required Python packages: `pandas`, `numpy`, `matplotlib`
+- Packages in `requirements.txt` (pandas 3, numpy 2, matplotlib)
 
 ### Steps
 1. **Clone the repository:**
@@ -40,9 +42,9 @@ The dataset used in this project was created by FantasyPros, a reputable company
    git clone https://github.com/Kaathihan/Yearly-Fantasy-Football-Analysis.git
    cd Yearly-Fantasy-Football-Analysis
    ```
-2. **Install the packages:**
+2. **Install the packages** (Python 3.10+):
    ```bash
-   pip install pandas numpy matplotlib notebook
+   pip install -r requirements.txt
    ```
 3. **Open the notebook:**
    ```bash
@@ -58,9 +60,13 @@ Run the cells top to bottom. The notebook downloads the FantasyPros yearly and s
 - Workload and Injury Analysis: Investigates the relationship between heavy workloads and injury rates for RBs.
 - Statistical Insights: Provides insights into player performance metrics such as targets, receptions, and touchdowns.
 
+### Keeping it runnable
+The 2021 notebook stopped working on pandas 2 and 3: `DataFrame.append` was removed, and `groupby().sum()` no longer silently drops text columns. Fourteen cells errored. Seven cells now use `pd.concat` and `numeric_only=True`, which reproduce the original behaviour. The re-run results match the 2021 outputs, with one exception: the 21st to 30th-ranked QB averages shift slightly (e.g. 2,731.88 vs 2,732.58 passing yards), because two 2020 quarterbacks tie at 135.0 points exactly at the rank-30 cutoff and pandas versions order ties differently. A GitHub Action runs every cell on each push and once a month, so data or library drift gets caught.
+
 ### Technologies Used
 - Programming Language: Python
 - Libraries: pandas, numpy, matplotlib
+- CI: GitHub Actions (nbclient)
 - Tools: Jupyter Notebook
 
 ### Contributors

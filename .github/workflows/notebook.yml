@@ -1,0 +1,32 @@
+name: notebook
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 1 * *"   # monthly: catches upstream data or library changes
+
+permissions:
+  contents: read
+
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt nbclient ipykernel
+      - name: Run every cell (fails on any error)
+        run: |
+          python - <<'PY'
+          import nbformat
+          from nbclient import NotebookClient
+          nb = nbformat.read("NFL_Fantasy_Jupyter.ipynb", as_version=4)
+          NotebookClient(nb, timeout=600, kernel_name="python3").execute()
+          print("All", sum(c.cell_type == "code" for c in nb.cells), "code cells ran cleanly")
+          PY
