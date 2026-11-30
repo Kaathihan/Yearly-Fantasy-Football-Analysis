@@ -25,7 +25,7 @@ Fantasy Football is a multi-billion dollar industry with millions of users. By l
 5. Does a heavy workload for running backs (RBs) account for injuries in the season or following seasons?
 
 ## Dataset
-The dataset used in this project was created by FantasyPros, a reputable company specializing in fantasy sports statistics. It includes snap count data and yearly player data from 2015 to 2019. The dataset can be accessed through the [FantasyPros GitHub repository](https://github.com/fantasydatapros/data).
+The dataset used in this project was created by FantasyPros, a reputable company specializing in fantasy sports statistics. It includes snap-count and yearly player data; the notebook loads the 2015 to 2020 seasons. The dataset can be accessed through the [FantasyPros GitHub repository](https://github.com/fantasydatapros/data).
 
 ## Installation
 
@@ -38,22 +38,19 @@ The dataset used in this project was created by FantasyPros, a reputable company
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/Kaathihan/Yearly-Fantasy-Football-Analysis.git
-2. **Navigate to the project directory:**
-   ```
    cd Yearly-Fantasy-Football-Analysis
    ```
-3. **Install the necessary packages:**
+2. **Install the packages:**
+   ```bash
+   pip install pandas numpy matplotlib notebook
    ```
-   pip install pandas numpy matplotlib
-   ```
-4. **Open the Jupyter Notebook:**
-   ```
+3. **Open the notebook:**
+   ```bash
    jupyter notebook NFL_Fantasy_Jupyter.ipynb
    ```
 
 ### Usage
-- Load the dataset using the provided Jupyter Notebook.
-- Follow the analysis steps in the notebook to explore player statistics and trends.
+Run the cells top to bottom. The notebook downloads the FantasyPros yearly and snap-count CSVs (2015 to 2020) directly from GitHub, so you need an internet connection but no local data files. Pre-rendered charts are in `Graphs/`.
 
 ### Analysis
 - Volume Analysis: Examines the correlation between snap percentage and fantasy points for different positions.
@@ -73,10 +70,10 @@ The dataset used in this project was created by FantasyPros, a reputable company
 - Tristan Ro
 
 ### Contributing
-   1. Contributions are welcome! Please follow these steps:
-   2. Fork the repository.
-   3. Create a new branch: `git checkout -b feature/YourFeature`
-   4. Commit your changes: `git commit -m 'Add some feature'`
-   5. Push to the branch: `git push origin feature/YourFeature`
-   6. Open a pull request.
-      
+Contributions are welcome:
+
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/YourFeature`
+3. Commit your changes: `git commit -m "Add some feature"`
+4. Push the branch: `git push origin feature/YourFeature`
+5. Open a pull request.
