@@ -1,0 +1,9 @@
+# Top-level dependencies. Compile the locked, hash-verified requirements.txt with:
+#   uv pip compile requirements.in --universal --python-version 3.12 --generate-hashes -o requirements.txt
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.2
+notebook
+# used by CI to execute the notebook headlessly
+nbclient
+ipykernel

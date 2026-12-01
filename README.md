@@ -42,9 +42,9 @@ The dataset used in this project was created by FantasyPros, a reputable company
    git clone https://github.com/Kaathihan/Yearly-Fantasy-Football-Analysis.git
    cd Yearly-Fantasy-Football-Analysis
    ```
-2. **Install the packages** (Python 3.10+):
+2. **Install the packages** (Python 3.12+). Every package is pinned and hash-verified:
    ```bash
-   pip install -r requirements.txt
+   pip install --require-hashes -r requirements.txt
    ```
 3. **Open the notebook:**
    ```bash
@@ -52,7 +52,7 @@ The dataset used in this project was created by FantasyPros, a reputable company
    ```
 
 ### Usage
-Run the cells top to bottom. The notebook downloads the FantasyPros yearly and snap-count CSVs (2015 to 2020) directly from GitHub, so you need an internet connection but no local data files. Pre-rendered charts are in `Graphs/`.
+Run the cells top to bottom. The notebook downloads the FantasyPros yearly and snap-count CSVs (2015 to 2020) from GitHub, pinned to a fixed upstream commit so the inputs can't change, so you need an internet connection but no local data files. Pre-rendered charts are in `Graphs/`.
 
 ### Analysis
 - Volume Analysis: Examines the correlation between snap percentage and fantasy points for different positions.
@@ -83,3 +83,7 @@ Contributions are welcome:
 3. Commit your changes: `git commit -m "Add some feature"`
 4. Push the branch: `git push origin feature/YourFeature`
 5. Open a pull request.
+
+## Security
+
+How this project is secured, its known limits, and how to report a vulnerability privately: [SECURITY.md](SECURITY.md).
